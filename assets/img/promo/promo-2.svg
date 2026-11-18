@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+<defs><linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f5c4a"/><stop offset="1" stop-color="#13233F"/></linearGradient></defs>
+<rect width="1200" height="400" fill="url(#p)"/>
+<circle cx="1010" cy="200" r="150" fill="#7BD389" opacity=".18"/><circle cx="1010" cy="200" r="95" fill="#7BD389" opacity=".3"/>
+<text x="90" y="190" font-family="Kanit,'Noto Sans Thai',Tahoma,sans-serif" font-size="58" font-weight="700" fill="#fff">คืนยอดเสียทุกสัปดาห์</text>
+<text x="90" y="250" font-family="Kanit,'Noto Sans Thai',Tahoma,sans-serif" font-size="30" fill="#7BD389">เล่นได้ทุกค่าย บนมือถือทุกรุ่น</text>
+<text x="1200" y="390" text-anchor="end" font-family="sans-serif" font-size="12" fill="#fff" opacity=".35">placeholder - replace /assets/img/promo/promo-2.svg </text>
+</svg>

@@ -8,6 +8,23 @@ require $root . '/includes/helpers.php';
 
 $site = load_json($root . '/config/site.json');
 $slug = resolve_slug($_SERVER['REQUEST_URI'] ?? '/');
+
+// /login and /register always send visitors to the signup link (af_link in site.json),
+// even when pages/login.html or pages/register.html exist. Headers mirror Pretty Links,
+// minus its branding and click cookies. Falls back to the default link when af_link is
+// empty or not an http(s) URL.
+if ($slug === 'login' || $slug === 'register') {
+    $target = trim((string) ($site['af_link'] ?? ''));
+    if (preg_match('#^https?://\S+$#i', $target) !== 1) {
+        $target = 'https://cutt.ly/xydl3Akk';
+    }
+    header('Location: ' . $target, true, 307);
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+    header('Expires: 0');
+    header('X-Robots-Tag: noindex, nofollow');
+    exit;
+}
 $articles = list_articles($root);
 
 $isNotFound = false;

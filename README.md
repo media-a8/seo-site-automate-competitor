@@ -8,6 +8,8 @@ Cloudflare ชี้โดเมนมาที่ xCloud จากนั้น 
 
 ขอบเขตคือหน้า landing แบบ static เท่านั้น ไม่มี login, ฐานข้อมูล หรือระบบหลังบ้าน
 
+`/login` และ `/register` (มีหรือไม่มี slash) ตอบ 307 ไปที่ `af_link` ใน `config/site.json` ทุกครั้ง ถึงจะมี `pages/login.html` หรือ `pages/register.html` อยู่ก็ตาม ถ้า `af_link` ว่างหรือไม่ใช่ URL `http(s)` จะใช้ `https://cutt.ly/xydl3Akk` แทน ส่วนนี้อยู่ใน `index.php` ไม่ได้แก้ `.htaccess` และห้ามสร้างโฟลเดอร์ `login/` หรือ `register/` เพราะเว็บเซิร์ฟเวอร์จะตอบ 301 ก่อน
+
 ## โครงร่วมกับ seo-site-amp
 
 repo นี้ใช้เป็นโครงตั้งต้นร่วมกับ seo-site-amp `assets/img/*` และ `robots.txt` เป็น placeholder เปลี่ยนเป็นรูปจริงได้โดยใช้ชื่อไฟล์เดิม
